@@ -32,7 +32,7 @@ namespace ToDoList
                 identity.AddClaim(new Claim(ClaimTypes.Name, "Domenico Giannone"));
                 context.Validated(identity);
             }
-            else if (context.UserName == user.name && context.Password == user.password) 
+            else if (user != null && context.Password == user.password)
             {
                 identity.AddClaim(new Claim(ClaimTypes.Role, "user"));
                 identity.AddClaim(new Claim("username", user.name));

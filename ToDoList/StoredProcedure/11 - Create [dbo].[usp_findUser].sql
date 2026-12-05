@@ -27,7 +27,7 @@ BEGIN TRY
 
 	select *
 	from dbo.Users
-	where name = @username
+	where email = @username
 
 	COMMIT TRAN
 	

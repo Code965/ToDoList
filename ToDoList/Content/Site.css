@@ -1,13 +1,13 @@
 ﻿body {
     padding-top: 50px;
     padding-bottom: 20px;
-
+    min-height: 100vh;
+    background: linear-gradient(rgba(255, 255, 255, .6), rgba(255, 255, 255, .6)),
+                url("immagini/todolife.jpg") center / cover no-repeat;
 }
 
-/* Set padding to keep content from hitting the edges */
-.body-content {
-    padding-left: 15px;
-    padding-right: 15px;
+body.login-page {
+    background: url("immagini/todolife.jpg") center / cover no-repeat;
 }
 
 /* Override the default bootstrap behavior where horizontal description lists 
@@ -24,88 +24,73 @@ textarea {
     max-width: none;
 }
 
-.link{
-    color:black;
+.link {
+    color: black;
 }
 
-.flex_container{
-    display:flex;
+.flex_container {
+    display: flex;
 }
-.flex_wrap{
-    flex-wrap:wrap;
+
+.flex_wrap {
+    flex-wrap: wrap;
 }
 
 /*.flex_gap{
     gap:5px;
 }*/
 
-.flex_column{
-    flex-direction:column;
-}
-.gap_block{
-    gap:5px;
+.flex_column {
+    flex-direction: column;
 }
 
-
-.align_center{
-    align-items:center;
+.gap_block {
+    gap: 5px;
 }
 
-.justify_content{
-    justify-content:center;
+
+.align_center {
+    align-items: center;
+}
+
+.justify_content {
+    justify-content: center;
 }
 
 /*Registration and Login*/
 
-.login {
-    padding: 10px;
-    width: 80%;
-    border-radius: 5px;
-    box-sizing: border-box;
-}
-
-.login button {
-    height: 50px;
-    outline: none;
-    list-style: none;
-    border-radius: 5px;
-    border: none;
-}
 
 .registration {
     padding: 10px;
     width: 40%;
 }
 
-.registration .btnC {
+    .registration .btnC {
+        margin-top: 20px;
+        flex-direction: column;
+        gap: 5px;
+    }
 
-    margin-top:20px;
-    flex-direction:column;
-    gap:5px;
-}
+        .registration .btnC a {
+            font-size: 10px;
+        }
 
-.registration .btnC a{
+        .registration .btnC button {
+            outline: none;
+            max-width: none;
+            list-style: none;
+            border: none;
+            height: 50px;
+            border-radius: 5px;
+        }
 
-    font-size:10px;
-}
-
-.registration .btnC button {
-    outline: none;
-    max-width:none;
-    list-style: none;
-    border:none;
-    height:50px;
-    border-radius: 5px;
-   
-}
-
-.registration .btnC button:hover {
-    background-color: #77797A;
-    color: white;
-}
+            .registration .btnC button:hover {
+                background-color: #77797A;
+                color: white;
+            }
 
 .inpt_login {
-    width: 120%;
+    width: 190%;
     max-width: none;
     border: 0.5px grey solid;
     box-sizing: border-box;
@@ -146,35 +131,79 @@ textarea {
 .intro_div {
     margin-bottom: 50px;
 }
-.intro_div .intro {
-    gap: 20px;
-    font-size: 100px;
+
+    .intro_div .intro {
+        gap: 20px;
+        font-size: 100px;
+    }
+
+.icon_colum {
+    flex-direction: column;
 }
 
-.icon_colum{
-    flex-direction:column;
-}
-
-.navbar{
-    margin-top:5%;
+.navbar {
+    margin-top: 5%;
+    background-color: forestgreen;
 }
 
 
 /*Attività */
-.card{
+.activity-card {
     width: 100%;
-    gap:15px;
-    display:flex;
+    gap: 15px;
+    display: flex;
+}
+
+/* Preserve the Glyphicons used by the existing views after the Bootstrap upgrade. */
+@font-face {
+    font-family: "Glyphicons Halflings";
+    src: url("../fonts/glyphicons-halflings-regular.woff2") format("woff2");
+}
+
+.glyphicon::before {
+    font-family: "Glyphicons Halflings";
+    font-style: normal;
+    font-weight: normal;
+}
+
+.glyphicon-search::before {
+    content: "\e003";
+}
+
+.glyphicon-pencil::before {
+    content: "\270f";
+}
+
+.glyphicon-trash::before {
+    content: "\e020";
+}
+
+/* jquery-confirm 3.3.2 still uses the default Bootstrap 3 grid classes. */
+.jconfirm .jconfirm-box-container.col-xs-10 {
+    width: 83.333333%;
+    margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+    .jconfirm .jconfirm-box-container.col-sm-6 {
+        width: 50%;
+    }
+}
+
+@media (min-width: 992px) {
+    .jconfirm .jconfirm-box-container.col-md-4 {
+        width: 33.333333%;
+    }
 }
 
 
 .cardExpiredActivities {
     width: 100%;
-    gap:30px;
+    gap: 30px;
     display: flex;
 }
 
-.inpt_search{
+.inpt_search {
     padding: 5px;
     width: 100%;
     margin-top: 20px;
@@ -202,8 +231,6 @@ textarea {
     width: 100%;
     display: flex;
     flex-direction: column;
-    
-
 }
 
 #ExpiredActivities {
@@ -211,14 +238,11 @@ textarea {
     display: flex;
     flex-direction: column;
     width: 100%;
-
 }
 
 /*Profile*/
 
-.boxTab{
-
-
+.boxTab {
 }
 
 .info_profile {
@@ -290,7 +314,7 @@ td {
 }
 
 .today {
-    background-color: gray;
+    --bs-table-bg: gray;
 }
 
 th:nth-of-type(7),
@@ -304,30 +328,27 @@ td:nth-of-type(1) {
 }
 
 
-.select_input{
-    width:120%;
-    padding:3px;
-    border-radius:5px;
-    height:30px;
+.select_input {
+    width: 120%;
+    padding: 3px;
+    border-radius: 5px;
+    height: 30px;
 }
 
-.option_input{
-    margin:10px 10px 10px 10px;
+.option_input {
+    margin: 10px 10px 10px 10px;
     height: 50px;
-    font-size:15px;
-    outline:none;
+    font-size: 15px;
+    outline: none;
 }
 
-.btn_login{
-    width:120%;
+.btn_login {
+    width: 120%;
 }
 
 /*NOTE*/
 
 
-.cardNotes{
-
-    width:50%;
-
-
+.cardNotes {
+    width: 50%;
 }

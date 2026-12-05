@@ -1,53 +1,61 @@
 ﻿@{
     ViewBag.Title = "Home Page";
-
-    
+    ViewBag.BodyClass = "login-page";
 }
 
-<div class="row container">
 
-    <div class="col-md-4  flex_container " style="flex-direction:column; gap:10px;">
+<style>
+    .boxFirstLogin {
+        height: 500px;
+        border-radius: 5px;
+    }
+</style>
 
-        <form id="myForm" class="flex_container login " style="flex-direction:column; gap:10px; ">
 
-            <h2 align="left">Accedi</h2>
-            <input class="inpt_login" type="text" name="username" value="" placeholder="Inserisci la tua email..." required />
-            <input class="inpt_login" type="text" name="password" value="" placeholder="Inserisci la tua password..." required />
 
-            <label>Cosa vuoi usare? Selezionalo!</label>
-            <select name="select_input"" id="select_input">
-                <option value="TODOLIST">TODOLIST</option>
-                <option value="NOTE">NOTES</option>
-                <option value="ASSEMBLEE">ASSEMBELEE</option>
-            </select>
+<form id="myForm" method="post" onsubmit="event.preventDefault(); login();">
 
-            <a class="btn btn-primary" onclick="login()"> Accedi </a>
+    <div class="d-flex align-items-lg-start flex-column gap-4 mt-5">
+
+        <div class="d-flex flex-column gap-3 w-50">
 
             <div>
-                <input type="checkbox" name="salva_credenziali" value="true" />
-                <label>Ricorca le credenziali</label>
+                <h2 align="left" style="font-weight: bold;">Bentornato!</h2>
+
+                <p>Accedi per continuare a spuntare le tue attività.</p>
+
             </div>
 
-            <div class="flex_container " style="flex-direction:column; gap:10px;">
+            <input class="inpt_login w-100" type="text" name="username" value="" placeholder="Inserisci la tua email..." required />
+            <input class="inpt_login w-100" type="text" name="password" value="" placeholder="Inserisci la tua password..." required />
+
+            <button type="submit" class="btn btn-primary w-100">Accedi</button>
+
+            <div>
                 <a href="@Url.Action("ForgotPassword","Account")">Hai dimenticato la password?</a>
-                <p>Proseguendo con Google, Apple o la tua email, accetti i Termini del servizio e l'informativa sulla privacy di Todoist.</p>
-                <hr />
                 <p>Non hai ancora un account?<a href="@Url.Action("Registrati","Account")"> Crea un account</a></p>
             </div>
-        </form>
 
+        </div>
+
+
+        <div>
+            <h3 style="font-weight: bold;">Organizza la tua giornata</h3>
+            <p>Crea liste, spunta attività e mantieni il controllo dei tuoi progressi.</p>
+
+            @* Background color verde *@
+
+            <div class="card p-2 flex-row align-items-center justify-content-center gap-2
+            bg-success-subtle text-success-emphasis border-0">
+                <img src="~/Content/immagini/checked.png" width="20" height="20" alt="" />
+                <p class="mb-0">Ogni attività completata è una piccola vittoria</p>
+            </div>
+        </div>
     </div>
 
-    @* immagine *@
-    <div class="col-md-8 flex_container align_center justify_content">
-        <img src="https://i.etsystatic.com/49462062/r/il/c36c6e/5822883311/il_fullxfull.5822883311_3wdq.jpg" width="650" height="550" alt="Alternate Text" />
-        @*<h2 class=" flex_container align_center justify_content intro">TODOLIFE</h2>*@
+</form>
 
 
-    </div>
-
-
-</div>
 
 <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 
@@ -57,86 +65,35 @@
 
         var data = $("#myForm").serialize();
         data += '&grant_type=password';
-        console.log(data)
-        //$("#select_input").change(function () {
-        //    var valore = $('#select_input').val();
-        //    var data = $("#myForm").serialize();
-        //    console.log("data" + data);
-        //    console.log(valore);
-         
-        //})
 
     });
 
-    var login = function(){
+    var login = function () {
 
         //non passo nulla alla funzione perchè lui accede direttamente al form e prende i dati, serializzandoli
         var data = $("#myForm").serialize();
+
         data += '&grant_type=password';
 
         var valore = $('#select_input').val();
-        console.log(valore);
-        //var check = $('input[name="salva_credenziali"]:checked').val();
-        //data.checkbox = check;
 
-        if (valore == "TODOLIST") {
-            $.ajax({
-                type: "POST",
-                url: 'https://localhost:44377/token',
-                contentType: 'application/x-www-form-urlencoded',
-                data: data,
-                success: function (response) {
-                    if (response) {
-                        alert("Benveuto")
-                        localStorage.setItem('key', response.access_token);
-                        window.location.replace("https://localhost:44377/Activity/index");
-                    } 
-                },
-                error: function () {
-                    alert("Errore, credenziali errate");
+        $.ajax({
+            type: "POST",
+            url: '@Url.Content("~/token")',
+            contentType: 'application/x-www-form-urlencoded',
+            data: data,
+            success: function (response) {
+                if (response) {
+
+                    alert("Benveuto")
+                   localStorage.setItem('key', response.access_token);
+                    window.location.replace('@Url.Action("Index", "Activity")');      
                 }
-            });
-        } else if (valore == "NOTE") {
-            debugger
-            $.ajax({
-                type: "POST",
-                url: 'https://localhost:44377/token',
-                contentType: 'application/x-www-form-urlencoded',
-                data: data,
-                success: function (response) {
-                    if (response) {
-                        alert("Benveuto" + response)
-                        localStorage.setItem('key', response.access_token);
-                        window.location.replace("https://localhost:44377/Notes/index");
-
-                    } 
-                },
-                error: function () {
-                    alert("Errore, credenziali errate");
-                }
-            });
-        } else {
-
-            $.ajax({
-                type: "POST",
-                url: 'https://localhost:44377/token',
-                contentType: 'application/x-www-form-urlencoded',
-                data: data,
-                success: function (response) {
-                    if (response) {
-                        alert("Benveuto" + response)
-                        localStorage.setItem('key', response.access_token);
-                        window.location.replace("https://localhost:44377/Assemblee/index");
-
-                    } 
-                },
-                error: function () {
-                    alert("Errore, credenziali errate");
-                }
-            });
-
-        }
- 
+            },
+            error: function () {
+                alert("Errore, credenziali errate");
+            }
+        });
     }
 
 </script>

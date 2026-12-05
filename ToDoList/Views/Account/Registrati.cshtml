@@ -32,12 +32,7 @@
             </div>
         </form>
 
-        <div>
-
-            <h2>slider</h2>
-
-
-        </div>
+       
 
 
     </div>
@@ -54,6 +49,7 @@
 
     var aggiungiUtente = function () {
 
+        //Recupero i dati del form, basta prendere l'id del form e usare il metodo serialize() di jquery
         var data = $("#myForm").serialize();
 
         $.ajax({

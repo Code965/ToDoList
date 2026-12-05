@@ -38,6 +38,7 @@ namespace ToDoList.Controllers
         public ActionResult Registrati(UsersViewModel utente)
         {
             TryValidateModel(utente);
+
             if (ModelState.IsValid)
             {
                 //CREO UN OGGETTO UTENTE a cui assegno i valori del ViewModel
@@ -76,7 +77,6 @@ namespace ToDoList.Controllers
 
 
         //SOLO PER GLI AMMINISTRATORI
-        
         [Authorize(Roles = "admin")]
         [HttpGet]
         [Route("api/Account/authorizeAdmin")]
